@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plant Watering Schedule Maker – printable 2-week watering chart for Indian seasons</title>
+<meta name="description" content="Make a printable plant watering schedule. Add your plants, pot size and place, choose summer, monsoon or winter, and get a 2-week watering chart for India.">
+<style>
+:root{--brand:#2E7D32;--brand2:#E08A00;--ink:#1f2333;--muted:#5f6368;--line:#e3e5ea;--bg:#f6f8f6;--card:#fff}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+.gt{max-width:960px;margin:0 auto;padding:20px 16px 40px}
+.gt h1{font-size:1.7rem;line-height:1.25;margin:.2em 0 .3em;color:var(--brand)}
+.gt .lead{color:var(--muted);margin:0 0 18px}
+.gt .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:0 0 16px}
+.gt label{display:block;font-weight:600;font-size:.92rem;margin:0 0 6px}
+.gt .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;align-items:end}
+.gt input,.gt select{width:100%;padding:10px 12px;font:inherit;border:1px solid #cfd4dc;border-radius:9px;background:#fff}
+.gt input:focus,.gt select:focus,.gt button:focus{outline:2px solid var(--brand);outline-offset:1px}
+.gt button{font:inherit;font-weight:700;border:0;border-radius:9px;padding:10px 16px;cursor:pointer;background:var(--brand);color:#fff}
+.gt button.ghost{background:#eef3ee;color:var(--brand)}
+.gt .note{font-size:.88rem;color:var(--muted)}
+.gt .wrap{overflow-x:auto}
+.gt table{width:100%;border-collapse:collapse;font-size:.9rem}.gt th,.gt td{padding:7px 6px;border:1px solid var(--line);text-align:center}
+.gt td.pl{text-align:left;min-width:150px}.gt td.pl small{display:block;color:var(--muted)}
+.gt td.w{background:#e7f3e7;font-weight:800;color:var(--brand)}
+.gt td.c{color:#9aa0a6}
+.gt .x{background:none;color:#b3261e;padding:2px 6px;font-size:1.1rem}
+.gt .shop{display:flex;gap:10px;flex-wrap:wrap}.gt .btn{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:9px}
+.gt .btn.alt{background:var(--brand2)}
+.gt a{color:var(--brand)}
+.gt .legend span{display:inline-block;margin-right:14px}
+@media print{.gt .noprint{display:none}body{background:#fff}.gt .card{border:0;padding:0}.gt h1{font-size:1.3rem}}
+</style>
+</head>
+<body>
+<div class="gt" id="water-tool">
+  <h1>Plant Watering Schedule Maker</h1>
+  <p class="lead">Add your plants, choose the season, and print a 2-week watering chart. Built for Indian summers, monsoon and winter.</p>
+
+  <div class="card noprint">
+    <div class="row">
+      <div style="grid-column:span 2"><label for="pname">Plant name</label><input id="pname" placeholder="e.g. Money plant, Rose, Tulsi"></div>
+      <div><label for="ptype">Plant type</label><select id="ptype"></select></div>
+      <div><label for="psize">Pot size</label><select id="psize"><option value="0.8">Small (up to 8 inch)</option><option value="1" selected>Medium (10–14 inch)</option><option value="1.3">Large (16 inch +) / ground</option></select></div>
+      <div><label for="pplace">Place</label><select id="pplace"><option value="1">Outdoor, full sun</option><option value="1.4">Balcony, part shade</option><option value="2">Indoor, near a window</option></select></div>
+      <div><button id="add" type="button">Add plant</button></div>
+    </div>
+  </div>
+
+  <div class="card noprint">
+    <div class="row">
+      <div><label for="season">Season</label><select id="season"><option value="1">Summer (March–June)</option><option value="2">Monsoon (July–September)</option><option value="1.6">Winter (November–February)</option><option value="1.3">Mild weather (October)</option></select></div>
+      <div><label for="start">Chart starts on</label><input id="start" type="date"></div>
+      <div><button class="ghost" id="print" type="button">Print chart</button></div>
+      <div><button class="ghost" id="clear" type="button">Clear all</button></div>
+    </div>
+  </div>
+
+  <div class="card" aria-live="polite">
+    <b id="title">Watering chart</b>
+    <div class="wrap" style="margin-top:10px"><table id="grid"></table></div>
+    <p class="legend note"><span><b style="color:#2E7D32">💧</b> = water today (if the top soil is dry)</span><span><b style="color:#9aa0a6">·</b> = check only</span></p>
+    <p class="note"><b>Always do the finger test first:</b> push a finger 2–3 cm into the soil. Water only if it feels dry. Skip watering on rainy days and for plants that get rain. The chart is a starting guide; your plants, pots and weather decide in the end.</p>
+  </div>
+
+  <div class="card noprint" id="shopBox">
+    <b>Add more plants to your garden</b>
+    <div class="shop" style="margin-top:8px">
+      <a class="btn" href="https://nursery-plant.com/product-category/indoor-plant/" data-site="nursery-plant.com">Shop at Nursery Plant</a>
+      <a class="btn alt" href="https://krisikart.com/product-category/indoor-plant/" data-site="krisikart.com">Shop at Krisikart</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <b>How the schedule is worked out</b>
+    <p class="note">Each plant type starts with a typical summer gap between waterings for a medium pot in full sun (for example, flowering plants every day, indoor foliage every 3 days, succulents every 7 days). The gap is then made longer for shade or indoor places, for monsoon and winter, and for big pots, and shorter for small pots that dry fast. Gaps are rounded to whole days.</p>
+  </div>
+</div>
+<script>
+(function(){
+  // typical summer gap (days) for a medium pot in full sun
+  var T={
+    flower:["Flowering plant (rose, hibiscus, jasmine)",1],
+    veg:["Vegetables & herbs (tulsi, chilli, tomato)",1],
+    fruit:["Fruit plant in a pot (lemon, guava)",1.5],
+    foliage:["Indoor foliage (money plant, palms, ferns)",3],
+    tough:["Tough indoor (snake plant, ZZ)",10],
+    succulent:["Cactus & succulents (aloe, jade, adenium)",7],
+    seedling:["Seedlings & microgreens",1]
+  };
+  var $=function(id){return document.getElementById(id)},KEY="gt-water-v1",list=[];
+  Object.keys(T).forEach(function(k){var o=document.createElement("option");o.value=k;o.textContent=T[k][0];$("ptype").appendChild(o);});
+  try{list=JSON.parse(localStorage.getItem(KEY))||[];}catch(e){list=[];}
+  if(!list.length)list=[{n:"Money plant",t:"foliage",s:1,p:2},{n:"Red hibiscus",t:"flower",s:1,p:1},{n:"Aloe vera",t:"succulent",s:0.8,p:1.4}];
+  var d=new Date();$("start").value=d.toISOString().slice(0,10);
+  function gap(it){var g=T[it.t][1]*+it.p*+$("season").value*(it.s==0.8?0.8:it.s==1.3?1.3:1);
+    if(it.t==="seedling")g=Math.min(g,2); return Math.max(1,Math.round(g));}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function render(){
+    localStorage.setItem(KEY,JSON.stringify(list));
+    var st=new Date($("start").value||Date.now()),days=[],h="<tr><th>Plant</th>";
+    for(var i=0;i<14;i++){var x=new Date(st);x.setDate(st.getDate()+i);days.push(x);
+      h+="<th>"+x.toLocaleDateString("en-IN",{weekday:"short"})+"<br><small>"+x.getDate()+"/"+(x.getMonth()+1)+"</small></th>";}
+    h+='<th class="noprint"></th></tr>';
+    list.forEach(function(it,idx){var g=gap(it);
+      h+='<tr><td class="pl">'+esc(it.n)+'<small>every '+g+' day'+(g>1?"s":"")+'</small></td>';
+      for(var i=0;i<14;i++)h+=(i%g===0)?'<td class="w">💧</td>':'<td class="c">·</td>';
+      h+='<td class="noprint"><button class="x" data-i="'+idx+'" aria-label="Remove '+esc(it.n)+'">×</button></td></tr>';});
+    if(!list.length)h+='<tr><td colspan="16">Add a plant above to start your chart.</td></tr>';
+    $("grid").innerHTML=h;
+    $("title").textContent="Watering chart – "+$("season").options[$("season").selectedIndex].text.split(" (")[0]+", from "+st.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"});
+  }
+  $("add").addEventListener("click",function(){var n=$("pname").value.trim()||$("ptype").options[$("ptype").selectedIndex].text.split(" (")[0];
+    list.push({n:n.slice(0,60),t:$("ptype").value,s:+$("psize").value,p:+$("pplace").value});$("pname").value="";render();});
+  $("pname").addEventListener("keydown",function(e){if(e.key==="Enter")$("add").click();});
+  $("grid").addEventListener("click",function(e){if(e.target.dataset.i!=null){list.splice(+e.target.dataset.i,1);render();}});
+  $("clear").addEventListener("click",function(){list=[];render();});
+  $("print").addEventListener("click",function(){window.print();});
+  ["season","start"].forEach(function(i){$(i).addEventListener("change",render);});
+  var host=location.hostname.replace(/^www\./,"");
+  document.querySelectorAll("#shopBox [data-site]").forEach(function(a){if(/krisikart\.com|nursery-plant\.com/.test(host)&&a.dataset.site!==host)a.remove();});
+  render();
+})();
+</script>
+</body>
+</html>
